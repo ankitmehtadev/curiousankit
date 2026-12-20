@@ -19,10 +19,16 @@ const oldPostRedirects = Object.fromEntries(
     ]),
 );
 
+// While POSTS_PUBLIC is false in src/consts.ts, the pages that only send people home
+// are left out of the sitemap.
+const postsPublic = /export const POSTS_PUBLIC = true/.test(fs.readFileSync('./src/consts.ts', 'utf8'));
+const hiddenPaths = ['/about/', '/subscribe/', '/deep-dives/', '/everyday-whys/'];
+const sitemapFilter = (page) => postsPublic || !hiddenPaths.some((p) => new URL(page).pathname.startsWith(p));
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://curiousankit.com',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: sitemapFilter })],
   // Code blocks are styled by our own CSS, not a colour theme.
   markdown: { syntaxHighlight: false },
   redirects: {

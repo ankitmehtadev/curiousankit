@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { DIVES, SITE_TITLE } from '../../consts';
+import { DIVES, POSTS_PUBLIC, SITE_TITLE } from '../../consts';
 import { formatDate, getDives, kickerOf, postUrl, readingTime } from '../../utils';
 
+// Hidden while POSTS_PUBLIC is false.
+if (!POSTS_PUBLIC) return Astro.redirect('/');
 const dives = await getDives();
 const topics = Array.from(new Set(dives.map((p) => p.data.topic).filter(Boolean))).sort();
 // "Money · Experiment": the kicker without the leading "Deep Dive".

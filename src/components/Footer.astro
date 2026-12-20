@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, LINKS } from '../consts';
+import { AUTHOR, LINKS, POSTS_PUBLIC } from '../consts';
 const year = new Date().getFullYear();
 ---
 
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
       <a href="/shelf/">Shelf</a>
       <a href={LINKS.linkedin}>LinkedIn</a>
       <a href={LINKS.github}>GitHub</a>
-      <a href="/rss.xml">RSS</a>
+      {POSTS_PUBLIC && <a href="/rss.xml">RSS</a>}
       <a href={`mailto:${LINKS.email}`}>Email</a>
     </span>
   </div>

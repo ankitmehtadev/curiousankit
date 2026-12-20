@@ -1,15 +1,21 @@
 ---
 import Logo from './Logo.astro';
-import { DIVES, WHYS } from '../consts';
+import { DIVES, POSTS_PUBLIC, WHYS } from '../consts';
 import { getDives, getWhys } from '../utils';
 
 // A section only shows in the menu once it has at least one post.
 const [whys, dives] = await Promise.all([getWhys(), getDives()]);
-const nav = [
-  ...(dives.length ? [{ label: DIVES.label, href: DIVES.href }] : []),
-  ...(whys.length ? [{ label: WHYS.label, href: WHYS.href }] : []),
-  { label: 'About', href: '/about/' },
-];
+// While posts are hidden, the home page is the About page, so the menu shows Work and Shelf.
+const nav = POSTS_PUBLIC
+  ? [
+      ...(dives.length ? [{ label: DIVES.label, href: DIVES.href }] : []),
+      ...(whys.length ? [{ label: WHYS.label, href: WHYS.href }] : []),
+      { label: 'About', href: '/about/' },
+    ]
+  : [
+      { label: 'Work', href: '/work/' },
+      { label: 'Shelf', href: '/shelf/' },
+    ];
 
 const path = Astro.url.pathname;
 const here = (href: string) => path === href || path.startsWith(href);

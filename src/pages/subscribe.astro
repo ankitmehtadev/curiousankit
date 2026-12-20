@@ -1,8 +1,10 @@
 ---
 import Subscribe from '../components/Subscribe.astro';
 import Base from '../layouts/Base.astro';
-import { SITE_TITLE } from '../consts';
+import { POSTS_PUBLIC, SITE_TITLE } from '../consts';
 
+// Hidden while POSTS_PUBLIC is false.
+if (!POSTS_PUBLIC) return Astro.redirect('/');
 const feed = new URL('/rss.xml', Astro.site).href;
 const intro = "The week's Everyday Why in your inbox, and Deep Dives when they're ready.";
 ---

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { POSTS_PUBLIC } from './consts';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -10,11 +11,17 @@ export function sortPosts(posts: Post[]): Post[] {
 }
 
 // All published posts of one kind, newest first.
-export async function getWhys(): Promise<Post[]> {
+// While POSTS_PUBLIC is false these return nothing, unless includeHidden is true.
+export async function getWhys(includeHidden = false): Promise<Post[]> {
+  if (!POSTS_PUBLIC && !includeHidden) return [];
   return sortPosts((await getCollection('blog')).filter(isWhy));
 }
-export async function getDives(): Promise<Post[]> {
+export async function getDives(includeHidden = false): Promise<Post[]> {
+  if (!POSTS_PUBLIC && !includeHidden) return [];
   return sortPosts((await getCollection('blog')).filter(isDive));
+}
+export async function getVisiblePosts(): Promise<Post[]> {
+  return sortPosts([...(await getWhys()), ...(await getDives())]);
 }
 
 // Addresses:

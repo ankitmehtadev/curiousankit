@@ -1,11 +1,12 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import WhyLayout from '../../layouts/WhyLayout.astro';
+import { POSTS_PUBLIC } from '../../consts';
 import { getWhys } from '../../utils';
 
 // One page per Everyday Why, at /everyday-whys/<slug>/. "Last week" links to the one before it.
 export async function getStaticPaths() {
-  const whys = await getWhys();
+  const whys = await getWhys(true);
   return whys.map((post, i) => ({
     params: { slug: post.id },
     props: { post, previous: whys[i + 1] },
@@ -17,6 +18,7 @@ type Props = {
   previous?: CollectionEntry<'blog'>;
 };
 
+if (!POSTS_PUBLIC) return Astro.redirect('/');
 const { post, previous } = Astro.props;
 const { Content } = await render(post);
 ---
