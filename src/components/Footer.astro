@@ -6,13 +6,18 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap inner">
     <span>&copy; {year} {AUTHOR.name} · curiousankit.com</span>
-    <span class="links">
-      <a href="/shelf/">Shelf</a>
-      <a href={LINKS.linkedin}>LinkedIn</a>
-      <a href={LINKS.github}>GitHub</a>
-      {POSTS_PUBLIC && <a href="/rss.xml">RSS</a>}
-      <a href={`mailto:${LINKS.email}`}>Email</a>
-    </span>
+    {/* The footer links are hidden while posts are hidden. */}
+    {
+      POSTS_PUBLIC && (
+        <span class="links">
+          <a href="/shelf/">Shelf</a>
+          <a href={LINKS.linkedin}>LinkedIn</a>
+          <a href={LINKS.github}>GitHub</a>
+          <a href="/rss.xml">RSS</a>
+          <a href={`mailto:${LINKS.email}`}>Email</a>
+        </span>
+      )
+    }
   </div>
 </footer>
 
