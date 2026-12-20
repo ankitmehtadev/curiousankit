@@ -5,17 +5,14 @@ import { getDives, getWhys } from '../utils';
 
 // A section only shows in the menu once it has at least one post.
 const [whys, dives] = await Promise.all([getWhys(), getDives()]);
-// While posts are hidden, the home page is the About page, so the menu shows Work and Shelf.
+// While posts are hidden the menu is empty: the home page links to Work and Shelf itself.
 const nav = POSTS_PUBLIC
   ? [
       ...(dives.length ? [{ label: DIVES.label, href: DIVES.href }] : []),
       ...(whys.length ? [{ label: WHYS.label, href: WHYS.href }] : []),
       { label: 'About', href: '/about/' },
     ]
-  : [
-      { label: 'Work', href: '/work/' },
-      { label: 'Shelf', href: '/shelf/' },
-    ];
+  : [];
 
 const path = Astro.url.pathname;
 const here = (href: string) => path === href || path.startsWith(href);
@@ -24,6 +21,7 @@ const here = (href: string) => path === href || path.startsWith(href);
 <header class="site-header">
   <div class="wrap inner">
     <a class="home" href="/" aria-label="Curious Ankit, home"><Logo size={20} /></a>
+    {nav.length > 0 && (
     <nav aria-label="Main">
       {
         nav.map((item) => (
@@ -33,6 +31,7 @@ const here = (href: string) => path === href || path.startsWith(href);
         ))
       }
     </nav>
+    )}
   </div>
 </header>
 
