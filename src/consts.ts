@@ -5,6 +5,12 @@ export const TAGLINE = "Notes from a technologist who can't stop asking why";
 export const SITE_DESCRIPTION =
   "Notes from a technologist who can't stop asking why. The story behind an everyday thing every week, and deeper dives into questions worth exploring.";
 
+// Set to true to show Deep Dives and Everyday Whys again.
+// While false: the home page shows the About content, and the post pages, list pages,
+// Subscribe page and RSS feed are hidden (their addresses send people to the home page).
+// Work and Shelf stay up either way.
+export const POSTS_PUBLIC = false;
+
 // The two kinds of post, with their list page address and one line description.
 export const WHYS = {
   label: 'Everyday Whys',

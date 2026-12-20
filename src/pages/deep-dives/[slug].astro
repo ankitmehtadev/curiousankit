@@ -1,12 +1,14 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import DeepDiveLayout from '../../layouts/DeepDiveLayout.astro';
+import { POSTS_PUBLIC } from '../../consts';
 import { getDives } from '../../utils';
 
 // One page per Deep Dive, at /deep-dives/<slug>/.
 // "Keep reading" shows the next two Deep Dives, wrapping round to the newest.
 export async function getStaticPaths() {
-  const dives = await getDives();
+  // includeHidden keeps the addresses alive while posts are hidden; the page then sends people home.
+  const dives = await getDives(true);
   return dives.map((post, i) => ({
     params: { slug: post.id },
     props: {
@@ -21,6 +23,7 @@ type Props = {
   more: CollectionEntry<'blog'>[];
 };
 
+if (!POSTS_PUBLIC) return Astro.redirect('/');
 const { post, more } = Astro.props;
 const { Content } = await render(post);
 ---

@@ -1,10 +1,9 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { postUrl, sortPosts } from '../utils';
+import { getVisiblePosts, postUrl } from '../utils';
 
 export async function GET(context) {
-  const notes = sortPosts(await getCollection('blog'));
+  const notes = await getVisiblePosts();
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

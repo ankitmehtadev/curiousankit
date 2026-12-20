@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { DIVES, HOME_INTRO, SITE_DESCRIPTION, SITE_TITLE, TAGLINE, WHYS } from '../consts';
+import AboutContent from '../components/AboutContent.astro';
+import { ABOUT, DIVES, HOME_INTRO, POSTS_PUBLIC, SITE_DESCRIPTION, SITE_TITLE, TAGLINE, WHYS } from '../consts';
 import { getDives, getWhys, postUrl, readingTime, weekOf } from '../utils';
 
 const [whys, dives] = await Promise.all([getWhys(), getDives()]);
@@ -17,6 +18,8 @@ const primary = latestWhy
     : undefined;
 ---
 
+{
+  POSTS_PUBLIC ? (
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <section class="wrap intro">
     <h1>{TAGLINE}.</h1>
@@ -84,6 +87,12 @@ const primary = latestWhy
 
   <Subscribe />
 </Base>
+  ) : (
+    <Base title={SITE_TITLE} description={`${ABOUT.heading} ${ABOUT.bio}`}>
+      <AboutContent />
+    </Base>
+  )
+}
 
 <style>
   .intro {

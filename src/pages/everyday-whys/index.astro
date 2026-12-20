@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Subscribe from '../../components/Subscribe.astro';
-import { SITE_TITLE, WHYS } from '../../consts';
+import { POSTS_PUBLIC, SITE_TITLE, WHYS } from '../../consts';
 import { getWhys, monthLabel, postUrl, readingTime, weekOf } from '../../utils';
 
+// Hidden while POSTS_PUBLIC is false.
+if (!POSTS_PUBLIC) return Astro.redirect('/');
 const whys = await getWhys();
 
 // Group by month, newest first.

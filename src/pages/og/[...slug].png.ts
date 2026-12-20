@@ -1,10 +1,9 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { formatDate, kickerOf, sectionOf, type Post as Note } from '../../utils';
+import { formatDate, getVisiblePosts, kickerOf, sectionOf, type Post as Note } from '../../utils';
 
 // Share images (1200 x 630), made at build time in the site's own brand.
 //   /og/default.png            the site card
@@ -122,7 +121,7 @@ function postCard(note: Note) {
 }
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('blog');
+  const posts = await getVisiblePosts();
   return [
     { params: { slug: 'default' }, props: { note: undefined } },
     ...posts.map((note) => ({ params: { slug: `${sectionOf(note)}/${note.id}` }, props: { note } })),
