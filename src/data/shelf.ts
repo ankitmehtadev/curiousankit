@@ -61,4 +61,6 @@ export const SHELF: ShelfItem[] = [
   { type: 'Movie', title: 'Chupke Chupke', by: 'Hrishikesh Mukherjee', genres: ['Comedy'], language: 'Hindi' },
   { type: 'Movie', title: 'The Lunchbox', by: 'Ritesh Batra', genres: ['Drama', 'Romance'], language: 'Hindi' },
   { type: 'Book', title: 'The Almanack of Naval Ravikant', by: 'Eric Jorgenson', genres: ['Money'] },
+  { type: 'Book', title: 'Guns, Germs, and Steel', by: 'Jared Diamond', genres: ['History', 'Science'] },
+  { type: 'Book', title: 'The Brothers Karamazov', by: 'Fyodor Dostoevsky', genres: ['Fiction'] },
 ];
